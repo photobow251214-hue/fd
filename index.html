@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liverpool FC - สโมสรฟุตบอลลิเวอร์พูล</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-red: #C8102E;
+            --dark-red: #8B0000;
+            --accent-gold: #00B2A9; /* Teal accent like LFC trim */
+            --warm-yellow: #F6EB61;
+            --bg-light: #F8F9FA;
+            --text-dark: #212529;
+            --text-muted: #6C757D;
+            --white: #FFFFFF;
+            --shadow: 0 4px 15px rgba(0,0,0,0.08);
+            --radius: 12px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Kanit', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        /* Header & Hero Section */
+        header {
+            background: linear-gradient(135deg, var(--primary-red) 0%, var(--dark-red) 100%);
+            color: var(--white);
+            padding: 3rem 1.5rem 4rem;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 4px 20px rgba(200, 16, 46, 0.3);
+        }
+
+        .header-container {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .crest-img {
+            width: 110px;
+            height: auto;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+            transition: transform 0.3s ease;
+        }
+
+        .crest-img:hover {
+            transform: scale(1.05);
+        }
+
+        h1 {
+            font-family: 'Montserrat', 'Kanit', sans-serif;
+            font-size: 2.8rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .motto {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--warm-yellow);
+            background: rgba(0,0,0,0.25);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            letter-spacing: 1.5px;
+            margin-top: 0.5rem;
+            display: inline-block;
+        }
+
+        /* Navigation Bar (Tabs for UX presentation) */
+        nav {
+            background: var(--white);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .nav-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+
+        .nav-btn {
+            background: none;
+            border: none;
+            padding: 1rem 1.5rem;
+            font-family: 'Kanit', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+        }
+
+        .nav-btn:hover, .nav-btn.active {
+            color: var(--primary-red);
+            border-bottom-color: var(--primary-red);
+            background-color: rgba(200, 16, 46, 0.03);
+        }
+
+        /* Main Content Container */
+        main {
+            max-width: 1000px;
+            margin: 2.5rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Cards & Section Layouts */
+        .card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: var(--primary-red);
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 4px;
+            background-color: var(--primary-red);
+            border-radius: 2px;
+        }
+
+        /* Grid Layouts */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .img-responsive {
+            width: 100%;
+            height: auto;
+            border-radius: var(--radius);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            object-fit: cover;
+        }
+
+        /* Player Card Design */
+        .player-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid #E9ECEF;
+            transition: transform 0.3s ease;
+        }
+
+        .player-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .player-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            background-color: #EEE;
+        }
+
+        .player-info {
+            padding: 1.25rem;
+        }
+
+        .player-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary-red);
+        }
+
+        .player-pos {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Trophy List Layout */
+        .trophy-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            text-align: center;
+        }
+
+        .trophy-item {
+            background: #FFF9FA;
+            border: 1px solid #FFE0E6;
+            padding: 1.5rem;
+            border-radius: var(--radius);
+        }
+
+        .trophy-count {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary-red);
+            line-height: 1;
+            margin: 0.5rem 0;
+        }
+
+        .trophy-name {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        /* Presentation Note */
+        .present-tip {
+            background: #E8F4F8;
+            border-left: 5px solid var(--accent-gold);
+            padding: 1rem 1.25rem;
+            border-radius: 4px;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #1A1A1A;
+            color: var(--white);
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        footer p {
+            font-size: 0.9rem;
+            color: #AAA;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            .grid-2 { grid-template-columns: 1fr; }
+            .nav-btn { padding: 0.8rem 1rem; font-size: 0.95rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <div class="header-container">
+            <!-- Official Liverpool Crest Image -->
+            <img src="https://upload.wikimedia.org/wikipedia/en/0/0c/Liverpool_FC.svg" alt="ตราสโมสรลิเวอร์พูล" class="crest-img">
+            <h1>Liverpool Football Club</h1>
+            <div class="motto">"YOU'LL NEVER WALK ALONE"</div>
+        </div>
+    </header>
+
+    <!-- Interactive Navigation Tabs -->
+    <nav>
+        <div class="nav-container">
+            <button class="nav-btn active" onclick="openTab(event, 'history')">ประวัติสโมสร</button>
+            <button class="nav-btn" onclick="openTab(event, 'crest')">ตราสโมสร & คำขวัญ</button>
+            <button class="nav-btn" onclick="openTab(event, 'stadium')">สนามแอนฟิลด์</button>
+            <button class="nav-btn" onclick="openTab(event, 'players')">นักฟุตบอลชื่อดัง</button>
+            <button class="nav-btn" onclick="openTab(event, 'trophies')">ถ้วยรางวัล & ความสำเร็จ</button>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main>
+        <div class="present-tip">
+            💡 <strong>สำหรับนำเสนอในชั้นเรียน:</strong> คลิกที่เมนูด้านบนเพื่อสลับดูแต่ละหัวข้อได้อย่างเป็นระเบียบ และเข้าใจง่าย
+        </div>
+
+        <!-- 1. History Tab -->
+        <div id="history" class="tab-content active">
+            <div class="card">
+                <h2 class="section-title">ประวัติสโมสรลิเวอร์พูล (Club History)</h2>
+                <div class="grid-2">
+                    <div>
+                        <p><strong>สโมสรฟุตบอลลิเวอร์พูล (Liverpool F.C.)</strong> ก่อตั้งขึ้นเมื่อวันที่ <strong>15 มีนาคม ค.ศ. 1892</strong> โดย จอห์น โฮลดิ้ง (John Houlding) เจ้าของสนามแอนฟิลด์ หลังจากการขัดแย้งกับสโมสรเอฟเวอร์ตันซึ่งเป็นผู้เช่าเดิม ทำให้โฮลดิ้งตัดสินใจสร้างทีมฟุตบอลใหม่ขึ้นมาในชื่อ "ลิเวอร์พูล"</p>
+                        <br>
+                        <p>ลิเวอร์พูลก้าวขึ้นมาเป็นหนึ่งในสโมสรที่ประสบความสำเร็จมากที่สุดในฟุตบอลอังกฤษและยุโรป โดยเฉพาะในยุคทองช่วงปี 1970-1980 ภายใต้การนำของยอดผู้จัดการทีมอย่าง <strong>บิลล์ แชงคลีย์ (Bill Shankly)</strong> และ <strong>บ๊อบ เพสลีย์ (Bob Paisley)</strong> ผู้สร้างรากฐานความเป็นสโมสรชั้นนำมาจนถึงปัจจุบัน</p>
+                    </div>
+                    <div>
+                        <img src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=800&q=80" alt="บรรยากาศฟุตบอล" class="img-responsive">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. Crest & Motto Tab -->
+        <div id="crest" class="tab-content">
+            <div class="card">
+                <h2 class="section-title">ตราสโมสร และ คำขวัญประจำทีม</h2>
+                <div class="grid-2">
+                    <div style="text-align: center;">
+                        <img src="https://upload.wikimedia.org/wikipedia/en/0/0c/Liverpool_FC.svg" alt="ตราสโมสรลิเวอร์พูล" style="width: 200px; height: auto;">
+                    </div>
+                    <div>
+                        <h3>ตราสโมสร (The Crest & Liver Bird)</h3>
+                        <p>สัญลักษณ์หลักของสโมสรคือ <strong>"นกลิเวอร์เบิร์ด" (Liver Bird)</strong> ซึ่งเป็นนกในเทพนิยายที่เป็นสัญลักษณ์ประจำเมืองลิเวอร์พูล ด้านบนของตราสโมสรเป็นสัญลักษณ์ประตู Shankly Gates พร้อมข้อความคำขวัญ และด้านข้างมีเปลวไฟสองดวงเพื่อระลึกถึงผู้เสียชีวิต 97 คนจากเหตุการณ์โศกนาฏกรรมฮิลส์โบโรห์</p>
+                        <br>
+                        <h3>คำขวัญ: "You'll Never Walk Alone"</h3>
+                        <p>คำขวัญอันโด่งดังนี้มาจากเพลงชื่อเดียวกันของ Rodgers and Hammerstein ซึ่งแฟนบอลลิเวอร์พูลร่วมกันร้องก่อนเริ่มเกมการแข่งขันทุกนัด แสดงถึงความผูกพัน ความเชื่อมั่น และการไม่ทอดทิ้งกัน ไม่ว่าจะอยู่ในช่วงเวลาที่ได้รับชัยชนะหรือพ่ายแพ้</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. Stadium Tab -->
+        <div id="stadium" class="tab-content">
+            <div class="card">
+                <h2 class="section-title">สนามฟุตบอลแอนฟิลด์ (Anfield Stadium)</h2>
+                <div class="grid-2">
+                    <div>
+                        <p><strong>สนามแอนฟิลด์ (Anfield)</strong> คือรังเหย้าอันศักดิ์สิทธิ์ของสโมสรฟุตบอลลิเวอร์พูลมาตั้งแต่ก่อตั้งในปี 1892 มีความจุมากกว่า 60,000 ที่นั่ง</p>
+                        <br>
+                        <p>จุดเด่นของสนามคืออัฒจันทร์ <strong>"The Kop"</strong> อันเลื่องชื่อ ซึ่งเป็นอัฒจันทร์ฝั่งที่แฟนบอลพันธุ์แท้จะส่งเสียงเชียร์อย่างดังกึกก้อง นอกจากนี้ยังมีป้ายอันเป็นเอกลักษณ์ตรงทางเดินลงสนามที่เขียนว่า <em>"This Is Anfield"</em> เพื่อข่มขวัญคู่ต่อสู้และสร้างความภาคภูมิใจให้ผู้เล่นเจ้าบ้าน</p>
+                    </div>
+                    <div>
+                        <img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=800&q=80" alt="สนามฟุตบอล" class="img-responsive">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. Players Tab -->
+        <div id="players" class="tab-content">
+            <div class="card">
+                <h2 class="section-title">นักฟุตบอลชื่อดัง (Legendary & Current Players)</h2>
+                
+                <h3 style="margin-bottom: 1rem; color: var(--dark-red);">ตำนานผู้เล่นในอดีต (Club Legends)</h3>
+                <div class="grid-cards" style="margin-bottom: 2rem;">
+                    <div class="player-card">
+                        <div class="player-info">
+                            <div class="player-name">Steven Gerrard</div>
+                            <div class="player-pos">กองกลาง (Midfielder) - กัปตันทีมตลอดกาล</div>
+                            <p>หนึ่งในกองกลางที่ดีที่สุดในโลก ผู้พาลิเวอร์พูลคว้าแชมป์ยูฟ่า แชมเปียนส์ลีก ปี 2005 ในปาฏิหาริย์แห่งอิสตันบูล</p>
+                        </div>
+                    </div>
+                    <div class="player-card">
+                        <div class="player-info">
+                            <div class="player-name">Kenny Dalglish</div>
+                            <div class="player-pos">กองหน้า (Forward) - "King Kenny"</div>
+                            <p>ตำนานผู้เล่นและผู้จัดการทีมที่ยิ่งใหญ่ที่สุดคนหนึ่งของสโมสร พาทีมคว้าแชมป์ลีกและถ้วยยุโรปมากมาย</p>
+                        </div>
+                    </div>
+                    <div class="player-card">
+                        <div class="player-info">
+                            <div class="player-name">Ian Rush</div>
+                            <div class="player-pos">กองหน้า (Forward)</div>
+                            <p>ดาวยิงสูงสุดตลอดกาลของสโมสรลิเวอร์พูล ด้วยผลงานยิงไปถึง 346 ประตูในทุกรายการ</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 style="margin-bottom: 1rem; color: var(--dark-red);">ผู้เล่นดาวเด่นยุคปัจจุบัน (Current Stars)</h3>
+                <div class="grid-cards">
+                    <div class="player-card">
+                        <div class="player-info">
+                            <div class="player-name">Mohamed Salah</div>
+                            <div class="player-pos">กองหน้า / ปีก (Forward) - "The Egyptian King"</div>
+                            <p>หนึ่งในกองหน้าที่ดีที่สุดในยุคปัจจุบัน ทำลายสถิติการยิงประตูมากมาย และเป็นกำลังสำคัญในการคว้าแชมป์ยุโรปและพรีเมียร์ลีก</p>
+                        </div>
+                    </div>
+                    <div class="player-card">
+                        <div class="player-info">
+                            <div class="player-name">Virgil van Dijk</div>
+                            <div class="player-pos">กองหลัง (Defender) - กัปตันทีม</div>
+                            <p>ปราการหลังระดับโลกผู้เข้ามาเปลี่ยนยีนส์แนวรับของทีมให้แข็งแกร่ง จนได้รับรางวัลผู้เล่นแห่งปีของยูฟ่า</p>
+                        </div>
+                    </div>
+                    <div class="player-card">
+                        <div class="player-info">
+                            <div class="player-name">Alisson Becker</div>
+                            <div class="player-pos">ผู้รักษาประตู (Goalkeeper)</div>
+                            <p>นายประตูระดับท็อปของโลก ผู้สร้างความมั่นคงในแดนหลัง และมีส่วนสำคัญอย่างยิ่งในยุคแห่งความสำเร็จล่าสุด</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. Trophies Tab -->
+        <div id="trophies" class="tab-content">
+            <div class="card">
+                <h2 class="section-title">ถ้วยรางวัลและความสำเร็จ (Honours & Achievements)</h2>
+                <p style="margin-bottom: 1.5rem;">ลิเวอร์พูลเป็นหนึ่งในสโมสรที่ประสบความสำเร็จสูงสุดในประวัติศาสตร์ฟุตบอลอังกฤษ ด้วยจำนวนถ้วยรางวัลระดับประเทศและระดับทวีปยุโรป:</p>
+                
+                <div class="trophy-grid">
+                    <div class="trophy-item">
+                        <div class="trophy-name">ฟุตบอลลีก / พรีเมียร์ลีก</div>
+                        <div class="trophy-count">19</div>
+                        <p>สมัย</p>
+                    </div>
+                    <div class="trophy-item">
+                        <div class="trophy-name">ยูฟ่า แชมเปียนส์ลีก (European Cup)</div>
+                        <div class="trophy-count">6</div>
+                        <p>สมัย (สูงสุดในอังกฤษ)</p>
+                    </div>
+                    <div class="trophy-item">
+                        <div class="trophy-name">เอฟเอคัพ (FA Cup)</div>
+                        <div class="trophy-count">8</div>
+                        <p>สมัย</p>
+                    </div>
+                    <div class="trophy-item">
+                        <div class="trophy-name">ลีกคัพ (Carabao Cup)</div>
+                        <div class="trophy-count">10</div>
+                        <p>สมัย (สถิติสูงสุด)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>© เว็บไซต์นี้จัดทำขึ้นเพื่อการศึกษาและการนำเสนอในชั้นเรียน | สโมสรฟุตบอลลิเวอร์พูล (Liverpool FC)</p>
+    </footer>
+
+    <!-- JavaScript for Tab Switching UX -->
+    <script>
+        function openTab(evt, tabName) {
+            // Hide all tab content
+            var tabcontent = document.getElementsByClassName("tab-content");
+            for (var i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].classList.remove("active");
+            }
+
+            // Deactivate all nav buttons
+            var navbtns = document.getElementsByClassName("nav-btn");
+            for (var i = 0; i < navbtns.length; i++) {
+                navbtns[i].classList.remove("active");
+            }
+
+            // Show selected tab and activate current button
+            document.getElementById(tabName).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+    </script>
+</body>
+</html>
